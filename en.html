@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>you_sniper_bot — user guide</title>
+<style>
+  :root {
+    --page: #e8eef3;
+    --paper: #f7fafc;
+    --ink: #1c2a33;
+    --muted: #5a6b76;
+    --line: #cfdae2;
+    --accent: #1d6f7a;
+    --bubble-bot: #ffffff;
+    --bubble-user: #dcf3c6;
+    --btn: #dbe8f1;
+    --btn-ink: #1d4f6b;
+    --warn-bg: #fff3d6;
+    --warn-ink: #6b4a00;
+    --chat-bg: #d5e2ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #12191e;
+      --paper: #1a242b;
+      --ink: #e6eef3;
+      --muted: #9db0bc;
+      --line: #2c3b45;
+      --accent: #5cc2cf;
+      --bubble-bot: #24333d;
+      --bubble-user: #2e5a3a;
+      --btn: #2b4556;
+      --btn-ink: #bfe3f5;
+      --warn-bg: #3a2f12;
+      --warn-ink: #f2d48a;
+      --chat-bg: #0f171c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 12px; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 28px 18px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.4rem; margin: 48px 0 8px; line-height: 1.25; }
+  h3 { font-size: 1.1rem; margin: 30px 0 4px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+  code {
+    background: var(--btn); color: var(--btn-ink);
+    padding: 1px 7px; border-radius: 6px; font-size: 0.92em;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  .note {
+    background: var(--warn-bg); color: var(--warn-ink);
+    border-radius: 10px; padding: 12px 14px; margin: 14px 0; font-size: 0.97rem;
+  }
+  .tip { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; color: var(--muted); }
+
+  /* Chat windows */
+  .chat {
+    background: var(--chat-bg);
+    border-radius: 14px;
+    padding: 14px;
+    margin: 12px 0 6px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .msg {
+    max-width: 92%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .msg.bot { background: var(--bubble-bot); align-self: flex-start; border-top-left-radius: 4px; }
+  .msg.user { background: var(--bubble-user); align-self: flex-end; border-top-right-radius: 4px; }
+  .btnrow { display: flex; gap: 6px; align-self: flex-start; max-width: 92%; flex-wrap: wrap; }
+  .btnrow span {
+    flex: 1 1 0; min-width: 70px; text-align: center;
+    background: var(--btn); color: var(--btn-ink);
+    border-radius: 8px; padding: 7px 8px; font-size: 0.88rem; font-weight: 600;
+  }
+  .btnrow.wide span { flex-basis: 100%; }
+  .cap { color: var(--muted); font-size: 0.88rem; margin: 2px 0 0; }
+  .kbd { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--paper); border-radius: 12px; padding: 10px; margin: 12px 0 6px; }
+  .kbd span { background: var(--btn); color: var(--btn-ink); border-radius: 8px; padding: 10px 6px; text-align: center; font-weight: 600; font-size: 0.92rem; }
+
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin: 8px 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+
+  details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+  summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  details p { color: var(--ink); margin: 0 0 14px; }
+
+  nav.toc { background: var(--paper); border-radius: 12px; padding: 14px 18px; margin: 22px 0; }
+  nav.toc a { color: var(--accent); text-decoration: none; display: inline-block; margin: 3px 12px 3px 0; }
+  nav.toc a:hover { text-decoration: underline; }
+  .langsw { text-align: right; font-size: 0.92rem; margin: 0 0 6px; }
+  .langsw a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<p class="langsw"><a href="./" hreflang="ru">Русская версия</a></p>
+
+<h1>you_sniper_bot guide</h1>
+<p class="lead">The bot helps you look at new pump.fun tokens honestly. It watches them and sends a signal when trading activity starts, and under the signal it shows what happened to similar tokens in the past. That's information, not a forecast: nobody knows where a token will go. You buy yourself, with one tap plus a confirmation, and the bot sells by the rules you set: take-profit, stop-loss and trailing stop. You can practice risk-free in practice mode with virtual money. You can also create your own memecoin in the bot, for yourself or as a gift for a friend. Below: what every button and command does, with chat examples.</p>
+
+<div class="tip"><b>🎄 New Year promo:</b> the fee is only 0.5% instead of the usual 1%.</div>
+
+<div class="note">Trading memecoins is very risky: a token can drop to zero in seconds, and you can lose the whole amount. The bot gives no investment advice and does not guarantee profit. Only use money you can afford to lose.</div>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#start">Quick start</a>
+  <a href="#buttons">Bottom buttons</a>
+  <a href="#sim">Practice mode</a>
+  <a href="#alert">Activity signal</a>
+  <a href="#buy">Buying</a>
+  <a href="#commands">Commands</a>
+  <a href="#protect">Setting up protection</a>
+  <a href="#positions">Positions and buttons</a>
+  <a href="#meme">🪙 Your own memecoin</a>
+  <a href="#referral">Referrals</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<h2 id="start">Quick start</h2>
+<ol class="steps">
+  <li>Open the bot, send <code>/start</code> and accept the terms. The bot creates a personal Solana wallet for you, and buttons appear at the bottom of the screen.</li>
+  <li>Start with practice mode: you already have 10 virtual SOL. Under every signal there's a "🎮 Practice" button: the bot "buys" the coin for pretend money and shows what would have happened.</li>
+  <li>When you want to trade for real, top up your wallet. The "💼 Wallet" button shows the address. Keep a bit more than your buy amount: about 0.005 SOL goes to network fees.</li>
+  <li>Wait for a signal and tap "Buy". After that the bot watches the price and sells by your rules.</li>
+</ol>
+
+<div class="chat">
+  <div class="msg user">/start</div>
+  <div class="msg bot">Terms accepted ✅ Signals will come here automatically. Everything you need is on the buttons below 👇
+
+🎮 Start with practice mode: you already have 10 virtual SOL. Tap "🎮 Practice" under a signal and the bot will buy the coin for pretend money and show what would have happened. Free and risk-free.
+
+💼 Your wallet for real trades is ready: /wallet. The key is stored encrypted; to take it yourself use /export.</div>
+</div>
+<p class="cap">This is what the first launch looks like. Right after it, the bot sends the latest fresh signal so you have something to practice on.</p>
+
+<h2 id="buttons">Bottom buttons</h2>
+<p>You don't have to type commands: everything important is on the buttons instead of the keyboard.</p>
+<div class="kbd">
+  <span>🪙 Create memecoin</span><span>🎮 Practice mode</span>
+  <span>💼 Wallet</span><span>⚙️ Settings</span>
+  <span>👥 Invite friends</span><span>❓ Help</span>
+</div>
+<div class="scroll">
+<table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td>🪙 Create memecoin</td><td>Your own coin on pump.fun, for yourself or as a gift for a friend. <a href="#meme">More</a>.</td></tr>
+  <tr><td>🎮 Practice mode</td><td>Your virtual trades and results.</td></tr>
+  <tr><td>💼 Wallet</td><td>Wallet address and balance.</td></tr>
+  <tr><td>⚙️ Settings</td><td>Buy amount, take-profit, stop-loss and the rest in one message.</td></tr>
+  <tr><td>👥 Invite friends</td><td>Your link and referral earnings.</td></tr>
+  <tr><td>❓ Help</td><td>Short help and a link to this guide.</td></tr>
+</table>
+</div>
+<div class="tip">If the buttons disappear, send <code>/start</code> and they'll come back. All commands with descriptions are also in the "Menu" button to the left of the message field.</div>
+
+<h2 id="sim">Practice mode</h2>
+<p>Practice mode is trading with virtual money on real signals. You start with 10 virtual SOL. Tap "🎮 Practice" under a signal and the bot "buys" the coin at the real price. Fees, network costs and slippage are counted just like in a real trade, so the result is close to real life.</p>
+<ul>
+  <li><code>/sim</code> ("🎮 Practice mode" button): open virtual trades and "Sell" buttons.</li>
+  <li><code>/sim stats</code>: results, how many trades are in profit and the total.</li>
+  <li><code>/sim reset</code>: start over with 10 SOL.</li>
+</ul>
+<div class="tip">Try different protection settings in practice mode (described <a href="#protect">below</a>) before risking real money.</div>
+
+<h2 id="alert">Activity signal</h2>
+<p>The bot watches every new token for about 25 minutes and keeps checking its trading data. A signal comes when, over the last 5 minutes, there are clearly more buys than sells, there's real volume, and the price has only just started rising. Most tokens never show this, so there aren't many signals: no more than 15 an hour.</p>
+
+<div class="chat">
+  <div class="msg bot">🔥 Activity on pump.fun
+
+Name: Moon Cat (MCAT)
+Mint: 9xQe…pump
+
+🔥 Last 5 min: price +18%, buys 41 / sells 22, volume $3,900, market cap ~$24,500
+✅ Passed the filter: coin is 2–25 min old, 1.4x+ more buys than sells, volume from $900 in 5 min, can be sold without a big loss
+
+📊 What happened to similar coins: …
+💡 How to use it: …
+This is statistics, not a forecast.
+
+View on pump.fun</div>
+  <div class="btnrow wide"><span>💰 Buy for 0.05 SOL</span></div>
+  <div class="btnrow"><span>📈 Chart</span><span>🎮 Practice</span></div>
+</div>
+<p class="cap">If the token lists social links, the bot shows them. The "Chart" button opens the token page right inside Telegram (sometimes in two taps: first the bot finds the current page). "🎮 Practice" is a virtual buy in practice mode.</p>
+
+<h3>What the bot checks before a signal</h3>
+<ul>
+  <li>The token is 2 to 25 minutes old, market cap from $8,000 to $60,000.</li>
+  <li>In the last 5 minutes: at least 8 buys, at least 1.4x more buys than sells, and volume from $900.</li>
+  <li>Price is up 3–60% in 5 minutes: we catch the very start of a move, not a vertical spike.</li>
+  <li>The token can be bought and sold right back, and a trade of a normal buy size doesn't move the price by more than 15%.</li>
+</ul>
+<div class="note">A signal is not a forecast and not advice. The move can reverse at any second, and activity on pump.fun can be fake. Most memecoins end up losing value: from our data, if you just hold a coin for an hour after the signal, on average it gets about a quarter cheaper. So use a stop-loss and only put in money you're ready to lose.</div>
+<div class="tip">The bot takes social links from the token's own data. Having them doesn't mean the project is honest: scammers can add them too. It's just extra information for your decision.</div>
+
+<h2 id="buy">Buying and auto-sell</h2>
+<p>Buying takes two steps, so an accidental tap doesn't spend money. First you tap "Buy", and under the same message the button changes to "Yes/Cancel" with the amount:</p>
+
+<div class="chat">
+  <div class="msg bot">🔥 Activity on pump.fun
+Name: Moon Cat (MCAT)
+…</div>
+  <div class="btnrow"><span>✅ Buy 0.05 SOL</span><span>❌ Cancel</span></div>
+  <div class="btnrow wide"><span>📈 Chart</span></div>
+</div>
+<p class="cap">You have one minute to confirm. If you miss it, tap "Buy" again.</p>
+
+<p>After you confirm, the bot checks liquidity and your balance once more. If everything is fine, it buys the token and immediately sets it up for auto-sell.</p>
+
+<div class="chat">
+  <div class="msg bot">✅ Bought!
+
+Token: 9xQe…pump
+Transaction: solscan.io/tx/…
+
+🤖 Auto-sell is set: TP +10% / SL −15%
+(to change it for this trade only, use the buttons in /positions)</div>
+  <div class="btnrow wide"><span>💰 Sell now</span></div>
+</div>
+
+<p>If liquidity got worse between the signal and your tap, the bot cancels the buy and doesn't spend your money:</p>
+<div class="chat">
+  <div class="msg bot">⚠️ This token's liquidity is too low right now (your buy would move the price by ~22%).
+
+Buy cancelled to protect you. No money was spent.</div>
+</div>
+
+<p>When the price hits your level, the bot sells by itself and reports the result:</p>
+<div class="chat">
+  <div class="msg bot">🎯 Take-profit triggered automatically!
+
+Token: 9xQe…pump
+Change: +11.8%
+Received: ~0.0559 SOL
+Transaction: solscan.io/tx/…</div>
+</div>
+<div class="note">The bot checks prices every 30 seconds. Fast tokens can jump past your level between checks, so the final result can be a bit better or worse than the set percentage.</div>
+
+<h2 id="protect">Setting up protection</h2>
+<p>After you buy, the bot watches the price and sells by one of these rules. Whichever triggers first, sells.</p>
+<ul>
+  <li><b>Take-profit</b> (<code>/tp</code>): sell when the price is up by the set percentage. Locks in profit.</li>
+  <li><b>Stop-loss</b> (<code>/sl</code>): sell when the price is down by the set percentage. Limits the loss.</li>
+  <li><b>Trailing stop</b> (<code>/trail</code>): kicks in after a +15% rise. The bot remembers the peak and sells if the price drops from it by the set percentage. Example: bought at 1.00, the coin reached 2.00; with <code>/trail 15</code> the bot sells around 1.70.</li>
+</ul>
+<h3>Two simple setups</h3>
+<ul>
+  <li><b>Calm (the default):</b> <code>/tp 10</code> and <code>/sl 15</code>. In our test of 577 signals over two weeks, this pair did best of 14 options. It still doesn't guarantee profit: after all costs the result can be negative.</li>
+  <li><b>Catch big moves:</b> <code>/sl 15</code> and <code>/trail 15</code>, with no take-profit or a high one. A low take-profit triggers before the trailing stop.</li>
+</ul>
+<div class="tip">Always set a stop-loss: it protects you if the coin goes straight down. Try both setups in <a href="#sim">practice mode</a> first.</div>
+
+<h2 id="commands">All commands</h2>
+<div class="scroll">
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>/start</code></td><td>Creates your wallet on first launch; after that shows your address and brings back the bottom buttons.</td></tr>
+  <tr><td><code>/meme</code></td><td>Create your own memecoin, for yourself or as a gift ("🪙 Create memecoin" button).</td></tr>
+  <tr><td><code>/wallet</code></td><td>Wallet address and SOL balance.</td></tr>
+  <tr><td><code>/amount 0.1</code></td><td>Amount per buy. From 0.01 to 2 SOL, default 0.05.</td></tr>
+  <tr><td><code>/tp 50</code></td><td>Default take-profit for new buys: for example, <code>/tp 50</code> means sell when the price is up 50%. From 5 to 1000, default 10.</td></tr>
+  <tr><td><code>/sl 25</code></td><td>Default stop-loss: for example, <code>/sl 25</code> means sell when the price is down 25% to limit the loss. From 5 to 95, default 15.</td></tr>
+  <tr><td><code>/trail 15</code></td><td>Trailing stop: once a position is up at least 15%, the bot remembers the peak and sells if the price drops from it by the set percentage (5 to 60). Turn off: <code>/trail off</code>.</td></tr>
+  <tr><td><code>/dayloss 0.2</code></td><td>Daily loss limit in SOL. When you've lost this much in 24 hours, buying pauses. Turn off: <code>/dayloss off</code>.</td></tr>
+  <tr><td><code>/positions</code></td><td>Open positions, their results and adjustment buttons.</td></tr>
+  <tr><td><code>/mystats</code></td><td>Honest summary of your closed trades including all costs: how many in profit, average profit and loss, best and worst trade. Options: <code>day</code>, <code>month</code>, <code>all</code>.</td></tr>
+  <tr><td><code>/weekly</code></td><td>Weekly report on Mondays. Turn off: <code>/weekly off</code>.</td></tr>
+  <tr><td><code>/sim</code></td><td>Practice mode: trading with virtual money (10 SOL to start) on real signals. The "🎮 Practice" button is under every signal. Fees, network costs and slippage are counted. <code>/sim stats</code> for results, <code>/sim reset</code> to start over.</td></tr>
+  <tr><td><code>/settings</code></td><td>All your settings in one message: buy amount, take-profit, stop-loss, trailing stop, daily limit, weekly report.</td></tr>
+  <tr><td><code>/sell</code></td><td>List of tokens in your wallet to sell manually.</td></tr>
+  <tr><td><code>/ref</code></td><td>Your referral link and earnings.</td></tr>
+  <tr><td><code>/leaderboard</code></td><td>Top 5 by number of invited users.</td></tr>
+  <tr><td><code>/export</code></td><td>Sends your wallet's private key for 60 seconds.</td></tr>
+  <tr><td><code>/language</code></td><td>Switch between English and Russian.</td></tr>
+  <tr><td><code>/terms</code></td><td>Terms of use.</td></tr>
+  <tr><td><code>/help</code></td><td>Short help.</td></tr>
+</table>
+</div>
+<div class="tip">Put a space between the command and the number: <code>/amount 0.1</code>, not <code>/amount0.1</code>. A comma instead of a dot also works.</div>
+<div class="tip">If you change /amount, the number on the "Buy" buttons of signals you already received won't update. That's only the label: a tap always buys for your current amount, not the one written on the button. The amount in the confirmation ("✅ Buy 0.1 SOL") is always current, and it's the same one you'll see in "✅ Bought!".</div>
+
+<h3>How to change the amount, TP and SL</h3>
+<div class="chat">
+  <div class="msg user">/tp 40</div>
+  <div class="msg bot">✅ Done! Default take-profit is now +40%.
+You have one open position, so I applied it there too.</div>
+</div>
+<p><code>/tp</code> and <code>/sl</code> set values for new buys. If you have one open position, the bot applies the number to it as well. If you have several, it shows buttons with the tokens so you can pick which one to apply it to, or tap "Apply to all".</p>
+
+<div class="chat">
+  <div class="msg bot">✅ Default take-profit for new buys is now +40%.
+
+You have several open positions. Which one should also get +40%?</div>
+  <div class="btnrow wide"><span>9xQe…pump</span></div>
+  <div class="btnrow wide"><span>Bk2L…pump</span></div>
+  <div class="btnrow wide"><span>✅ Apply to all</span></div>
+</div>
+
+<h2 id="positions">Positions and their buttons</h2>
+<p><code>/positions</code> shows every open trade and four buttons to quickly adjust that specific trade.</p>
+
+<div class="chat">
+  <div class="msg user">/positions</div>
+  <div class="msg bot">📊 Your positions:
+
+🔴 C9C3…pump
+   📤 You'd actually get if you sell: 0.4707 SOL (~$53.28)
+   💰 Market value (for reference): 0.6356 SOL (~$71.94)
+   ⚠️ Low liquidity: selling would push the price down ~26%
+   Change (from what you put in): -5.9%
+   TP +40% / SL −25%</div>
+  <div class="btnrow"><span>TP −10</span><span>TP +10</span><span>SL −10</span><span>SL +10</span></div>
+  <div class="btnrow wide"><span>📈 Chart</span></div>
+</div>
+
+<h3>What the numbers mean</h3>
+<table>
+  <tr><th>Line</th><th>Meaning</th></tr>
+  <tr><td>You'd actually get if you sell</td><td>How much you'd get if you sold the whole position right now. This is the honest number, and TP and SL work by it.</td></tr>
+  <tr><td>Market value</td><td>The "shop window" price, like in Phantom or on a chart. It doesn't account for your own sale pushing the price down.</td></tr>
+  <tr><td>Low liquidity</td><td>Shows up when selling would push the price down a lot (more than 5%). The bigger this number, the further the "shop window" is from what you'd really get.</td></tr>
+  <tr><td>Change</td><td>The difference between what you put in and what you'd get now.</td></tr>
+</table>
+
+<h3>Buttons under a position</h3>
+<ul>
+  <li><b>TP −10 / TP +10</b>: move this trade's take-profit by 10 percentage points.</li>
+  <li><b>SL −10 / SL +10</b>: same for stop-loss.</li>
+</ul>
+<p>A tap is saved right away, and a pop-up at the top of the screen shows the new value. The message text itself doesn't update: to see fresh numbers, send <code>/positions</code> again. Each trade's settings are independent.</p>
+
+<p>The "📈 Chart" button under each position opens the token's DexScreener page right inside Telegram.</p>
+<div class="tip">The chart window opens at half the screen, so the chart itself is usually below the visible part. <b>Swipe the window up to expand it and scroll down</b> to see it.</div>
+
+<h3>Manual selling</h3>
+<p><code>/sell</code> shows the tokens in your wallet, and the "Sell" button sells the chosen token completely. Like buying, it needs a confirmation: after the first tap the button changes to "Sell all" and "Cancel", and only the second tap sells. You have one minute to confirm.</p>
+<div class="chat">
+  <div class="msg bot">Choose what to sell:</div>
+  <div class="btnrow wide"><span>Sell 1250000.5 — C9C3…pump</span></div>
+</div>
+<p class="cap">After the first tap:</p>
+<div class="chat">
+  <div class="msg bot">Choose what to sell:</div>
+  <div class="btnrow"><span>✅ Sell all</span><span>❌ Cancel</span></div>
+</div>
+<p class="cap">When the sale goes through, the button changes to "✅ Sold". Same with the "💰 Sell now" button under the buy message.</p>
+<div class="tip">Confirmation is only needed for manual actions. Auto-sell by take-profit and stop-loss works by itself, no questions asked, just as you set it up.</div>
+
+<h2 id="meme">🪙 Your own memecoin</h2>
+<p>Create your own coin on pump.fun, with a cat, a dog or your own meme. Or make an original gift for a friend: a coin in their honor, with their photo and a greeting, that they can claim in one tap. And you'll see how memecoins work from the inside.</p>
+<div class="note">This is a joke and a souvenir, not an investment: almost all memecoins quickly lose value. Don't pass your coin off as a famous project and don't promise anyone it will go up.</div>
+
+<h3>How to create one</h3>
+<ol class="steps">
+  <li>Tap "🪙 Create memecoin" and choose <b>🐱 For myself</b> or <b>🎁 As a gift</b>.</li>
+  <li>Write a name (up to 32 characters), a ticker (a short name in Latin letters, 2–10 characters, for example <code>BARSIK</code>) and a description (up to 300 characters).</li>
+  <li>For a gift, the bot also asks for a signature: what to write in the "From: …" line. You can keep your Telegram name.</li>
+  <li>Send a picture as a regular photo, not as a file.</li>
+  <li>Check the coin and tap "✅ Create". Every step has "⬅️ Back" and "❌ Cancel" buttons.</li>
+</ol>
+
+<div class="chat">
+  <div class="msg bot">Check your coin:
+
+Name: Barsik the Cat
+Ticker: $BARSIK
+Description: The coin of the laziest cat in town.
+Coin for myself
+
+About 0.09 SOL will be charged. The coin will appear on pump.fun and can't be changed later.</div>
+  <div class="btnrow wide"><span>✅ Create for ~0.09 SOL</span></div>
+  <div class="btnrow"><span>⬅️ Back</span><span>❌ Cancel</span></div>
+</div>
+
+<h3>How much it costs</h3>
+<table>
+  <tr><th>What</th><th>Amount</th></tr>
+  <tr><td>Creation (bot fee)</td><td>0.05 SOL</td></tr>
+  <tr><td>First buy (these coins will be yours)</td><td>0.01 SOL</td></tr>
+  <tr><td>Network costs</td><td>about 0.03 SOL</td></tr>
+  <tr><td><b>Total</b></td><td><b>about 0.09 SOL</b> from your wallet in the bot</td></tr>
+</table>
+<p>The bot fee is only taken after the coin is created. If the Solana network is busy and doesn't answer in time, the bot sends a link to the coin page: check it after 2–3 minutes before creating it again.</p>
+
+<h3>A coin for yourself</h3>
+<p>After creation, the bot sends a "MY COIN" card with a QR code to the coin page and the buttons "📈 Open on pump.fun" and "🎁 Gift coins to a friend", in case you want to gift it later.</p>
+
+<h3>A coin as a gift</h3>
+<ol class="steps">
+  <li>The bot sends a "A GIFT FOR YOU" card: photo, name, ticker, "From: …" and a QR code.</li>
+  <li>Tap "📨 Send to a friend" under the card and choose a chat: your friend gets the card with a "🎁 Claim gift" button. If you forward it the normal way, Telegram removes the buttons, so your friend still has the link in the text and the QR code.</li>
+  <li>Your friend taps "Claim gift". If they're new, the bot creates a wallet for them, and the coins from your first buy are sent to them right away.</li>
+  <li>You get a message that the gift was claimed.</li>
+</ol>
+<div class="tip">Sending the coins to your friend costs about 0.003 SOL, so keep that on your balance. A gift can be claimed only once. A friend who joins through your gift becomes your <a href="#referral">referral</a>.</div>
+
+<h2 id="referral">Referral program</h2>
+<p><code>/ref</code> gives you a personal link. When someone joins the bot with your link, they're linked to you forever, and you get 20% of the bot fee from each of their trades and memecoin creations. The money arrives in your wallet in the bot automatically, at the moment of the trade. The "👥 Invite friends" button shows the link too.</p>
+<div class="chat">
+  <div class="msg bot">🤝 Your referral link:
+https://t.me/you_sniper_bot?start=123456789
+
+Invited: 3
+Earned: 0.0042 SOL</div>
+</div>
+<p><code>/leaderboard</code> shows the top 5 by number of invited users. Names are hidden: only the first two letters are shown.</p>
+
+<h2 id="faq">FAQ</h2>
+
+<details>
+  <summary>How much does the bot cost?</summary>
+  <p>During the New Year promo the bot takes only 0.5% of each trade (usually 1%), on both the buy and the sell. Besides that, the Solana network charges a small fee for each transaction, and the first time you buy a new token, a spot for it is opened in your wallet, which costs about 0.002 SOL (this isn't returned). On small amounts these fixed costs are noticeable: on a 0.01 SOL buy, about 18% goes on a full round trip. That's why the bot warns you before you buy.</p>
+</details>
+
+<details>
+  <summary>How much does it cost to create a memecoin?</summary>
+  <p>About 0.09 SOL: 0.05 SOL is the bot fee, 0.01 SOL is the first buy (those coins stay with you or go to your friend as a gift), and about 0.03 SOL is network costs. The fee is only taken after successful creation.</p>
+</details>
+
+<details>
+  <summary>Why can't I name my coin BONK, TRUMP or after a famous brand?</summary>
+  <p>So nobody can pass their coin off as a famous project and mislead people. Come up with your own name: with your friend's name, your cat's, or your favorite meme.</p>
+</details>
+
+<details>
+  <summary>My friend sees "Gift already claimed" or "the sender has no coins left"</summary>
+  <p>A gift can only be claimed once. And if you sold the coins from your first buy before your friend tapped "Claim", there's nothing left to send. Create a new coin.</p>
+</details>
+
+<details>
+  <summary>What is the "What happened to similar tokens" info under a signal?</summary>
+  <p>It's statistics from our database: how tokens with a similar market cap and similar 5-minute growth ended up over the last 14 days. For example, what share was below the signal price an hour later and how often tokens dropped 30% or more. This is the past; it doesn't predict the future. It helps you judge the risk soberly, but the decision is yours.</p>
+</details>
+
+<details>
+  <summary>Where are my money and key kept?</summary>
+  <p>Your money sits in your personal wallet on the Solana blockchain. The private key is stored on the server, encrypted. <code>/export</code> sends you the key so you can import the wallet into Phantom and manage it without the bot. Never show the key to anyone: whoever has it controls the money. Only keep in the bot's wallet the amount you're ready to risk.</p>
+</details>
+
+<details>
+  <summary>Why did the bot refuse to buy and mention liquidity?</summary>
+  <p>Liquidity is how much real money there is in a token. If it's low, even a small buy moves the price a lot, and when you sell you'll get noticeably less than you expected. The bot checks this right before buying and cancels if the price impact is above 15%. No money is spent.</p>
+</details>
+
+<details>
+  <summary>Why is "You'd actually get" lower than "Market value" in /positions?</summary>
+  <p>"Market value" is the price for a tiny trade, like on a chart. When you sell your whole position, your own sale pushes the price down, and the thinner the token's market, the more. That's why the bot shows both numbers. Auto-sell uses the honest one, the amount you'd actually receive.</p>
+</details>
+
+<details>
+  <summary>Why did take-profit or stop-loss trigger at a different percentage?</summary>
+  <p>The bot checks the price every 30 seconds. Tokens move faster, so the price can go past your level between checks. On top of that, the sale itself has the liquidity impact described above.</p>
+</details>
+
+<details>
+  <summary>I tapped "Buy" or "Sell" by accident. What happens?</summary>
+  <p>Nothing is spent or sold. After the first tap the action isn't done yet: the bot asks you to confirm ("✅ Buy 0.05 SOL" / "✅ Sell all" or "❌ Cancel"). Money is spent, or the token sold, only after the second tap, and you have one minute to confirm. If you don't, nothing happens.</p>
+</details>
+
+<details>
+  <summary>Will a stop-loss definitely protect me from a big loss?</summary>
+  <p>A stop-loss is an attempt to limit the loss, not a guarantee. If a token's liquidity disappears almost completely between checks (for example in a rug pull, when the creator suddenly pulls all liquidity from the pool), selling at your level may be physically impossible, for the bot or by hand. In that case the loss can be bigger than your percentage, up to losing the whole amount.</p>
+</details>
+
+<details>
+  <summary>A token won't sell and the bot says "Missing token program". What do I do?</summary>
+  <p>Some tokens use a non-standard format that the swap service can't sell. Get your key with <code>/export</code>, import the wallet into Phantom and sell the token there.</p>
+</details>
+
+<details>
+  <summary>Why are there so few signals?</summary>
+  <p>The bot only sends a signal on real trading activity, and no more than 15 an hour. It skips quiet tokens and tokens without liquidity. That's on purpose: better fewer signals than a flood of messages where the important ones get lost.</p>
+</details>
+
+<details>
+  <summary>"Not enough SOL". How much do I need?</summary>
+  <p>Your buy amount plus about 0.005 SOL for network fees. For example, for a 0.05 SOL buy you need at least 0.055 SOL in the wallet.</p>
+</details>
+
+<details>
+  <summary>Can I change TP and SL on a trade that's already open?</summary>
+  <p>Yes. The TP/SL ±10 buttons in <code>/positions</code> change one specific trade. The <code>/tp</code> and <code>/sl</code> commands with a number also apply to open positions: right away if there's one, or by your choice if there are several.</p>
+</details>
+
+<details>
+  <summary>Who can use the bot?</summary>
+  <p>The service is not intended for residents of the Russian Federation or other jurisdictions where such services are restricted or prohibited. Full terms are in <code>/terms</code>. By using the bot, you confirm you're not in such a jurisdiction.</p>
+</details>
+
+<details>
+  <summary>I tapped "📈 Chart" but only see numbers at the top, no chart</summary>
+  <p>The window opens at half the screen, and the chart is usually below the visible area. Swipe the window up to expand it and scroll down: the chart is there, you just need to scroll to it.</p>
+</details>
+
+<details>
+  <summary>Where do I write if something goes wrong?</summary>
+  <p>Email you_sniper_bot@protonmail.com and describe what happened. If it's about a specific trade, include the transaction link from the bot's message.</p>
+</details>
+
+<div class="note" style="margin-top:36px">Reminder: past results don't guarantee future ones. This is not financial advice but a tool, and you're fully responsible for your decisions.</div>
+
+</main>
+</body>
+</html>
