@@ -284,7 +284,7 @@ Transaction: solscan.io/tx/…</div>
   <tr><td><code>/meme</code></td><td>Create your own memecoin, for yourself or as a gift ("🪙 Create memecoin" button).</td></tr>
   <tr><td><code>/wallet</code></td><td>Wallet address and SOL balance.</td></tr>
   <tr><td><code>/amount 0.1</code></td><td>Amount per buy. From 0.01 to 2 SOL, default 0.05.</td></tr>
-  <tr><td><code>/tp 50</code></td><td>Default take-profit for new buys: for example, <code>/tp 50</code> means sell when the price is up 50%. From 5 to 1000, default 10.</td></tr>
+  <tr><td><code>/tp 50</code></td><td>Default take-profit for new buys: for example, <code>/tp 50</code> means sell when you're up about 50% after all costs. From 5 to 1000, default 10.</td></tr>
   <tr><td><code>/sl 25</code></td><td>Default stop-loss: for example, <code>/sl 25</code> means sell when the price is down 25% to limit the loss. From 5 to 95, default 15.</td></tr>
   <tr><td><code>/trail 15</code></td><td>Trailing stop: once a position is up at least 15%, the bot remembers the peak and sells if the price drops from it by the set percentage (5 to 60). Turn off: <code>/trail off</code>.</td></tr>
   <tr><td><code>/dayloss 0.2</code></td><td>Daily loss limit in SOL. When you've lost this much in 24 hours, buying pauses. Turn off: <code>/dayloss off</code>.</td></tr>
@@ -435,7 +435,7 @@ Earned: 0.0042 SOL</div>
 
 <details>
   <summary>How much does the bot cost?</summary>
-  <p>The bot takes only 0.5% of each trade, on both the buy and the sell. Besides that, the Solana network charges a small fee for each transaction, and the first time you buy a new token, a spot for it is opened in your wallet, which costs about 0.002 SOL (this isn't returned). On small amounts these fixed costs are noticeable: on a 0.01 SOL buy, about 18% goes on a full round trip. That's why the bot warns you before you buy.</p>
+  <p>The bot takes only 0.5% of each trade, on both the buy and the sell. Besides that, the Solana network charges a small fee for each transaction, and the first time you buy a new token, a spot for it is opened in your wallet, and the network takes a deposit for it, about 0.0008 SOL. When you sell the whole coin, the bot closes that spot and returns the deposit to your wallet. On small amounts costs are more noticeable: on a 0.01 SOL buy, the fee and network costs take from 3% for a full round trip, and the gap between buy and sell prices comes on top. If costs go above 10%, the bot warns you before you buy.</p>
 </details>
 
 <details>
